@@ -1,9 +1,10 @@
+'use client';
+
 import React, { useEffect, useRef, useState } from 'react';
 import { FaRegCopy } from 'react-icons/fa';
 import { useStringReplaceModule } from '../../hooks';
 import { Card, Container, Content, Row } from '../Layouts';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
-import { Helmet } from 'react-helmet-async';
 
 import './style.css';
 
@@ -36,9 +37,6 @@ export const TextNormalizerApp = () => {
 
     return (
         <Content title={title}>
-            <Helmet>
-                <title>{title}</title>
-            </Helmet>
             <Container>
                 <Row equalsInBetweenSpacing="sm">
                     <div className="col-sm-12">

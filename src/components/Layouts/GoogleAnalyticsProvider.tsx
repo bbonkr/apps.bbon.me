@@ -1,6 +1,7 @@
 import React, { PropsWithChildren, useEffect } from 'react';
-import { Helmet } from 'react-helmet-async';
-import { useLocation } from 'react-router-dom';
+import Script from 'next/script';
+import { usePathname } from 'next/navigation';
+import { gtag } from '../../lib/gtag';
 
 interface GoogleAnalyticsProviderProps {
     googleAnalyticsId?: string;
@@ -10,38 +11,38 @@ export const GoogleAnalyticsProvider = ({
     googleAnalyticsId,
     children,
 }: PropsWithChildren<GoogleAnalyticsProviderProps>) => {
-    const location = useLocation();
+    const pathname = usePathname();
 
     useEffect(() => {
-        if (googleAnalyticsId && typeof ga === 'function') {
-            ga('send', 'event', 'app_started', 'app_started');
+        if (!googleAnalyticsId) {
+            return;
         }
-    }, []);
+
+        gtag('js', new Date());
+        // Page views are sent per route change below.
+        gtag('config', googleAnalyticsId, {
+            send_page_view: false,
+            ...(process.env.NODE_ENV !== 'production'
+                ? { debug_mode: true }
+                : {}),
+        });
+        gtag('event', 'app_started');
+    }, [googleAnalyticsId]);
 
     useEffect(() => {
-        if (googleAnalyticsId && location && typeof ga === 'function') {
-            ga('send', 'pageview', location.pathname);
+        if (googleAnalyticsId && pathname) {
+            gtag('event', 'page_view', { page_path: pathname });
         }
-    }, [location]);
+    }, [googleAnalyticsId, pathname]);
 
     return (
         <React.Fragment>
             {googleAnalyticsId && (
-                <Helmet defer={false}>
-                    <script
-                        id="script-ga-head"
-                        async
-                        src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
-                    ></script>
-                    <script id="script-ga-body">{`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${googleAnalyticsId}'${
-                        process.env.ENV !== 'production'
-                            ? ", {'debug_mode': true}"
-                            : ''
-                    });`}</script>
-                </Helmet>
+                <Script
+                    id="script-ga-head"
+                    strategy="afterInteractive"
+                    src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
+                />
             )}
             {children}
         </React.Fragment>

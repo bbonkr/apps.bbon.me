@@ -9,3 +9,17 @@ Web app provides feature below.
 * Json Formatter
 * QR Code image generator
 * URI Tool
+
+## Development
+
+Built with Next.js (App Router, static export). Node version is in `.nvmrc`.
+
+```bash
+npm ci
+npm run dev     # development server
+npm run lint    # eslint
+npm run build   # static export to out/ + service worker (out/service-worker.js)
+npm start       # serve out/ locally
+```
+
+Set `GAID` (Google Analytics measurement id) in `.env` or the Netlify environment to enable analytics.

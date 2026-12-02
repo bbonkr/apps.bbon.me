@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link as LinkModel } from '../../models';
 import { FaExternalLinkAlt } from 'react-icons/fa';
-import halfmoon from 'halfmoon';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
+import { getHalfmoon } from '../../lib/halfmoon';
 
 interface GenericLinkProps {
     link: LinkModel;
@@ -18,16 +18,22 @@ export const GenericLink = ({
     disableToggleDropdown,
 }: GenericLinkProps) => {
     const handleClick = () => {
-        if (!disableToggleDropdown) {
-            halfmoon.deactivateAllDropdownToggles();
-        }
-        if (!disableToggleSidebar) {
-            halfmoon.toggleSidebar();
-        }
+        getHalfmoon().then((halfmoon) => {
+            if (!disableToggleDropdown) {
+                halfmoon.deactivateAllDropdownToggles();
+            }
+            if (!disableToggleSidebar) {
+                halfmoon.toggleSidebar();
+            }
+        });
     };
 
     return link.href.startsWith('/') ? (
-        <Link to={link.href} onClick={handleClick} className={className ?? ''}>
+        <Link
+            href={link.href}
+            onClick={handleClick}
+            className={className ?? ''}
+        >
             {link.title}
         </Link>
     ) : (

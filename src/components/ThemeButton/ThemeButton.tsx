@@ -1,18 +1,21 @@
 import React from 'react';
-import halfmoon from 'halfmoon';
 import { FaMoon } from 'react-icons/fa';
+import { getHalfmoon } from '../../lib/halfmoon';
+import { gtag } from '../../lib/gtag';
+import { config } from '../../config';
 
 export const ThemeButton = () => {
-    const handleToggleDarkmode = () => {
+    const handleToggleDarkmode = async () => {
+        const halfmoon = await getHalfmoon();
         halfmoon.toggleDarkMode();
         halfmoon.deactivateAllDropdownToggles();
 
         const theme = halfmoon.readCookie('halfmoon_preferredMode');
 
-        if (typeof ga === 'function') {
-            ga('send', 'event', 'set_theme', {
+        if (config.googleAnalyticsTraceId) {
+            gtag('event', 'set_theme', {
                 theme: theme ?? 'light-mode',
-                debug_mode: process.env.ENV !== 'production',
+                debug_mode: process.env.NODE_ENV !== 'production',
             });
         }
     };

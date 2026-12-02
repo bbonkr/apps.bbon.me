@@ -14,11 +14,11 @@ jobs:
       - name: Setup node 
         uses: actions/setup-node@v3
         with:
-          node-version: '16'
+          node-version-file: '.nvmrc'
 
       - name: Install dependencies
         run: |
-          npm install 
+          npm ci
      
       - name: Lint 
         run: |

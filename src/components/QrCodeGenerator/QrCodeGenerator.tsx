@@ -1,6 +1,7 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { Container, Content, Row } from '../Layouts';
-import { Helmet } from 'react-helmet-async';
 import Joi from 'joi';
 import QrCode, { QRCodeToDataURLOptions } from 'qrcode';
 
@@ -185,9 +186,6 @@ export const QrCodeGenerator = () => {
 
     return (
         <Content title={title} id="qr-code-generator">
-            <Helmet>
-                <title>{title}</title>
-            </Helmet>
             <Container>
                 <Row equalsInBetweenSpacing="sm">
                     <div className="col-sm-12">

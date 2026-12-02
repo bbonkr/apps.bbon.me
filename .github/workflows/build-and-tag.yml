@@ -18,10 +18,10 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v3
         with:
-          node-version: '16'
+          node-version-file: '.nvmrc'
 
       - name: install dependencies
-        run: npm install
+        run: npm ci
 
       - name: lint
         run: npm run lint

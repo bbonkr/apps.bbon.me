@@ -1,8 +1,9 @@
+'use client';
+
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Card, Content } from '../Layouts';
 import { appModules } from '../../appModules';
-import { Helmet } from 'react-helmet-async';
 
 import './style.css';
 
@@ -11,10 +12,6 @@ export const About = () => {
 
     return (
         <React.Fragment>
-            <Helmet>
-                <title>{title}</title>
-            </Helmet>
-
             <Content title={title}>
                 <p>Prodvides some apps</p>
                 <div className="container-fluid">
@@ -30,7 +27,7 @@ export const About = () => {
                                     footer={
                                         app.linkTo && (
                                             <Link
-                                                to={app.linkTo}
+                                                href={app.linkTo}
                                                 className="btn"
                                             >
                                                 Navigate to app

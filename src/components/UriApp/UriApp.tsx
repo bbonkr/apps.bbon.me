@@ -1,8 +1,9 @@
+'use client';
+
 import * as React from 'react';
 import { FaRegCopy } from 'react-icons/fa';
 import { Card, Container, Content, Row } from '../Layouts';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
-import { Helmet } from 'react-helmet-async';
 import * as joi from 'joi';
 
 type Feature = 'Encode' | 'Decode';
@@ -94,9 +95,6 @@ const UriApp = () => {
 
     return (
         <Content title={title}>
-            <Helmet>
-                <title>{title}</title>
-            </Helmet>
             <Container>
                 <Row equalsInBetweenSpacing="sm">
                     <div className="col-sm-12">
@@ -162,10 +160,9 @@ const UriApp = () => {
                             <pre
                                 ref={replacedParagraph}
                                 className="text-smoothing-antialiased-lm"
-                                dangerouslySetInnerHTML={{
-                                    __html: formState.values.result ?? '',
-                                }}
-                            ></pre>
+                            >
+                                {formState.values.result ?? ''}
+                            </pre>
                         </Card>
                     </div>
                 </Row>

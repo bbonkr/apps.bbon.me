@@ -1,10 +1,11 @@
+'use client';
+
 import React, { useState } from 'react';
 import { Content } from '../Layouts';
 import { v4 as uuidv4 } from 'uuid';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import { FaRegCopy } from 'react-icons/fa';
 import { useNotification } from '../../hooks';
-import { Helmet } from 'react-helmet-async';
 
 export const GuidGeneratorApp = () => {
     const title = 'Guid Generator';
@@ -66,9 +67,6 @@ export const GuidGeneratorApp = () => {
 
     return (
         <Content title={title}>
-            <Helmet>
-                <title>{title}</title>
-            </Helmet>
             <div className="container-fluid ">
                 <div className="row row-eq-spacing-sm justify-content-center">
                     <div className="col-lg-6">
