@@ -1,5 +1,5 @@
 import React, { PropsWithChildren } from 'react';
-import halfmoon from 'halfmoon';
+import { getHalfmoon } from '../../lib/halfmoon';
 
 type SidebarType = 'overlayed-all' | 'overlayed-sm-and-down' | 'full-height';
 
@@ -21,7 +21,7 @@ export const MainLayout = ({
         _event: React.MouseEvent<HTMLDivElement, MouseEvent>,
     ) => {
         console.info('click overlay');
-        halfmoon.toggleSidebar();
+        getHalfmoon().then((halfmoon) => halfmoon.toggleSidebar());
     };
 
     return (

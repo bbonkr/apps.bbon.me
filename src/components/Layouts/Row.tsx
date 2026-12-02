@@ -18,12 +18,12 @@ export const Row = ({
         typeof equalsInBetweenSpacing === 'undefined'
             ? ''
             : equalsInBetweenSpacing === 'sm'
-            ? 'row-eq-spacing-sm'
-            : equalsInBetweenSpacing === 'md'
-            ? 'row-eq-spacing-md'
-            : equalsInBetweenSpacing === 'lg'
-            ? 'row-eq-spacing-lg'
-            : 'row-eq-spacing';
+              ? 'row-eq-spacing-sm'
+              : equalsInBetweenSpacing === 'md'
+                ? 'row-eq-spacing-md'
+                : equalsInBetweenSpacing === 'lg'
+                  ? 'row-eq-spacing-lg'
+                  : 'row-eq-spacing';
 
     return (
         <div

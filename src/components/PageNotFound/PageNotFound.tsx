@@ -1,25 +1,29 @@
-import React from 'react';
-import { Location } from 'history';
-import { Link, useLocation } from 'react-router-dom';
+'use client';
+
+import React, { useSyncExternalStore } from 'react';
+import Link from 'next/link';
 import { Content } from '../Layouts';
 
-type LocationState = {
-    from: { pathname?: string };
-};
+const subscribe = () => () => {};
 
 export const PageNotFound = () => {
-    const { state } = useLocation();
+    // 404.html is prerendered once for every missing path, so the server HTML
+    // cannot know the requested path. Read it from the browser only after
+    // hydration (the server snapshot is used while hydrating), otherwise the
+    // text differs and React reports hydration error #418.
+    const pathname = useSyncExternalStore(
+        subscribe,
+        () => window.location.pathname,
+        () => null,
+    );
 
     return (
         <Content title="404 | Page not found">
             <p>
-                <code>
-                    {(state as LocationState)?.from?.pathname ?? 'The page'}
-                </code>{' '}
-                does not exist.
+                <code>{pathname || 'The page'}</code> does not exist.
             </p>
             <p>
-                <Link to="/">Go to Home</Link>
+                <Link href="/">Go to Home</Link>
             </p>
         </Content>
     );

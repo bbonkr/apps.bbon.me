@@ -1,9 +1,9 @@
 import { AppModuleInfo } from './models/AppModuleInfo';
-import { appInfo as textNormalizerInfo } from './components/TextNormalizerApp';
-import { appInfo as guidGeneratorInfo } from './components/GuidGenertatorApp';
-import { appInfo as jsonFormatterInfo } from './components/JsonFormatterApp';
-import { appInfo as qrCodeGeneratorInfo } from './components/QrCodeGenerator';
-import { appInfo as uriToolsInfo } from './components/UriApp';
+import { appInfo as textNormalizerInfo } from './components/TextNormalizerApp/appInfo';
+import { appInfo as guidGeneratorInfo } from './components/GuidGenertatorApp/appInfo';
+import { appInfo as jsonFormatterInfo } from './components/JsonFormatterApp/appInfo';
+import { appInfo as qrCodeGeneratorInfo } from './components/QrCodeGenerator/appInfo';
+import { appInfo as uriToolsInfo } from './components/UriApp/appInfo';
 
 export const appModules: AppModuleInfo[] = [
     textNormalizerInfo,

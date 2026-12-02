@@ -1,5 +1,4 @@
-import React, { useEffect } from 'react';
-import halfmoon from 'halfmoon';
+import React from 'react';
 import { GenericLink } from '../GenericLink';
 import { ScrollToTop } from '../ScrollToTop';
 import { config } from '../../config';
@@ -9,10 +8,6 @@ interface FooterProps {
 }
 
 export const Footer = ({ onClickScrollToTop }: FooterProps) => {
-    useEffect(() => {
-        halfmoon.onDOMContentLoaded();
-    }, []);
-
     return (
         <nav className="navbar navbar-fixed-bottom">
             <div className="navbar-content">

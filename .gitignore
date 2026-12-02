@@ -1,4 +1,12 @@
 node_modules/
 .env
-# webpack output
+# Next.js build output
+.next/
 out/
+next-env.d.ts
+*.tsbuildinfo
+
+# LLM agent work
+.work/
+.work-archive/
+.playwright-mcp/

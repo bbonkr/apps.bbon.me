@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
 import { Container, Content, Row } from '../Layouts';
 import { FormState, FormValue, FormValueKeys } from './FormState';
@@ -6,7 +8,6 @@ import { MainForm } from './MainForm';
 import { PrintJson } from './PrintJson';
 import { useNotification } from '../../hooks';
 import FileDownloadHelper from '@bbon/filedownload';
-import { Helmet } from 'react-helmet-async';
 import Joi from 'joi';
 
 import './style.css';
@@ -113,9 +114,6 @@ export const JsonFormatterApp = () => {
 
     return (
         <Content title={title} id="json-formatter-app">
-            <Helmet>
-                <title>{title}</title>
-            </Helmet>
             <Container>
                 <Row equalsInBetweenSpacing="sm">
                     <div className="col-sm-12">

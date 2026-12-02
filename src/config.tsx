@@ -1,14 +1,15 @@
 import React from 'react';
 import { Config } from './models';
+import { siteInfo } from './siteInfo';
 import { FaBlog, FaGithub, FaFacebook, FaTwitter } from 'react-icons/fa';
 
 export const config: Config = {
-    title: process.env.TITLE ?? '',
+    title: siteInfo.title,
     gitHubRepositoryUrl: 'https://github.com/bbonkr/apps.bbon.me',
     gitHubIssueUrl: '/issues',
-    version: `v${process.env.VERSION || '1.0.0'}`,
-    description: process.env.DESCRIPTION,
-    googleAnalyticsTraceId: process.env.GAID,
+    version: siteInfo.version,
+    description: siteInfo.description,
+    googleAnalyticsTraceId: siteInfo.googleAnalyticsTraceId,
     author: {
         name: 'bbon',
         email: 'dev@bbon.kr',

@@ -1,20 +1,16 @@
-import React, { useEffect } from 'react';
-import halfmoon from 'halfmoon';
+import React from 'react';
 import { FaBars } from 'react-icons/fa';
 import { ThemeButton } from '../ThemeButton';
 import { GitHubIssueButton, GitHubRepositoryButton } from '../GitHubButtons';
 import { GenericLink } from '../GenericLink';
+import { getHalfmoon } from '../../lib/halfmoon';
 import { config } from '../../config';
 
 export const Header = () => {
     const { title, version } = config;
     const handleClickToggleSidebar = () => {
-        halfmoon.toggleSidebar();
+        getHalfmoon().then((halfmoon) => halfmoon.toggleSidebar());
     };
-
-    useEffect(() => {
-        halfmoon.onDOMContentLoaded();
-    }, []);
 
     return (
         <nav className="navbar">
