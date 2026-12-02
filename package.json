@@ -58,7 +58,6 @@
         "eslint-config-prettier": "^10.1.9",
         "eslint-plugin-prettier": "^5.5.7",
         "prettier": "^3.10.1",
-        "type-fest": "^2.12.2",
         "typescript": "^5.9.3",
         "workbox-build": "^7.4.1"
     }

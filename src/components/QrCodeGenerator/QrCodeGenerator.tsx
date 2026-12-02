@@ -304,6 +304,7 @@ export const QrCodeGenerator = () => {
                         {dataUrl ? (
                             <img
                                 src={dataUrl}
+                                alt="QR Code"
                                 className="image-qrcode img-fluid"
                             />
                         ) : (
