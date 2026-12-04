@@ -10,15 +10,15 @@ Next.js App Router 와 정적 export(`output: 'export'`)로 만들고 Netlify �
 
 | 명령어 | 설명 |
 | :--- | :--- |
-| `npm ci` | 의존성 설치. Node 버전은 `.nvmrc`(24)를 따릅니다. |
-| `npm run dev` | 개발 서버. 서비스 워커는 동작하지 않습니다. |
-| `npm run build` | `next build` 후 `scripts/build-service-worker.mjs` 를 실행합니다. 결과는 `out/` 에 생깁니다. |
-| `npm run lint` | `eslint . --quiet`. 경고는 숨겨지므로 경고까지 보려면 `npx eslint .` 를 씁니다. |
-| `npx tsc --noEmit` | 타입 검사 |
-| `npm start` | `npx serve out`. `serve` 는 의존성으로 선언되어 있지 않습니다. |
+| `pnpm install --frozen-lockfile` | 의존성 설치. Node 버전은 `.nvmrc`(24)를 따릅니다. |
+| `pnpm dev` | 개발 서버. 서비스 워커는 동작하지 않습니다. |
+| `pnpm build` | `next build` 후 `scripts/build-service-worker.mjs` 를 실행합니다. 결과는 `out/` 에 생깁니다. |
+| `pnpm lint` | `eslint . --quiet`. 경고는 숨겨지므로 경고까지 보려면 `pnpm exec eslint .` 를 씁니다. |
+| `pnpm exec tsc --noEmit` | 타입 검사 |
+| `pnpm start` | `pnpm dlx serve out`. `serve` 는 의존성으로 선언되어 있지 않습니다. |
 
 자동화 테스트는 없습니다.
-변경 후에는 `npm run build`, `npm run lint`, `npx tsc --noEmit` 를 통과시키고, 화면 변경은 브라우저로 확인합니다.
+변경 후에는 `pnpm build`, `pnpm lint`, `pnpm exec tsc --noEmit` 를 통과시키고, 화면 변경은 브라우저로 확인합니다.
 
 ## 구조
 

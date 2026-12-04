@@ -27,10 +27,15 @@
     "scripts": {
         "dev": "next dev",
         "build": "next build && node scripts/build-service-worker.mjs",
-        "start": "npx serve out",
+        "start": "pnpm dlx serve out",
         "lint": "eslint . --quiet"
     },
     "license": "MIT",
+    "packageManager": "pnpm@12.26.0",
+    "engines": {
+        "node": ">=24",
+        "pnpm": ">=12"
+    },
     "dependencies": {
         "@bbon/filedownload": "^1.2.3",
         "halfmoon": "^1.1.1",
