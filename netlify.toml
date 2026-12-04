@@ -1,9 +1,11 @@
 [build]
-  command = "npm run build"
+  command = "pnpm run build"
   publish = "out"
 
 [build.environment]
   NODE_VERSION = "24"
+  # Keep in sync with "packageManager" in package.json.
+  PNPM_VERSION = "12.26.0"
 
 # Static export: every route is its own HTML file. Unknown paths are served
 # out/404.html by Netlify automatically.
