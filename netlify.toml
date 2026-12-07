@@ -9,3 +9,13 @@
 
 # Static export: every route is its own HTML file. Unknown paths are served
 # out/404.html by Netlify automatically.
+
+# Security headers. Content-Security-Policy is not set yet: the inline dark
+# mode script and the Google Analytics inline script need hashes or sources.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"

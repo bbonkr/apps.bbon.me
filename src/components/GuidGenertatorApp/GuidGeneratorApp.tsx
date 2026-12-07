@@ -2,13 +2,14 @@
 
 import React, { useState } from 'react';
 import { Content } from '../Layouts';
+import { appInfo } from './appInfo';
 import { v4 as uuidv4 } from 'uuid';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import { FaRegCopy } from 'react-icons/fa';
 import { useNotification } from '../../hooks';
 
 export const GuidGeneratorApp = () => {
-    const title = 'Guid Generator';
+    const { title } = appInfo;
     const { notify } = useNotification();
     const [value, setValue] = useState('');
     const [uppercase, setUppercase] = useState(true);
@@ -36,7 +37,7 @@ export const GuidGeneratorApp = () => {
         setValue((_) => '');
     };
 
-    const handleCopied = (text: string, result: boolean) => {
+    const handleCopied = () => {
         setIsCopied(true);
         setTimeout(() => {
             setIsCopied(false);

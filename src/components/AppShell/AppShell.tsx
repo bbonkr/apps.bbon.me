@@ -10,7 +10,7 @@ import {
     GoogleAnalyticsProvider,
 } from '../Layouts';
 import { Position } from '../../models';
-import { initHalfmoon } from '../../lib/halfmoon';
+import { useHalfmoon, useServiceWorker } from '../../hooks';
 import { config } from '../../config';
 
 export const AppShell = ({ children }: PropsWithChildren) => {
@@ -27,50 +27,11 @@ export const AppShell = ({ children }: PropsWithChildren) => {
         }));
     };
 
+    useHalfmoon();
+    useServiceWorker();
+
     useEffect(() => {
-        initHalfmoon();
-
-        const registerServiceWorker = () => {
-            navigator.serviceWorker
-                .getRegistrations()
-                .then((registrations) => {
-                    if (!registrations || registrations.length === 0) {
-                        return navigator.serviceWorker.register(
-                            '/service-worker.js',
-                        );
-                    }
-                    registrations.forEach((r) => r.update());
-                })
-                .then((registration) => {
-                    if (registration) {
-                        console.info(
-                            `SW registered: ${registration}, scope: ${registration.scope} `,
-                        );
-                    }
-                })
-                .catch((err) => {
-                    console.info('SW registration failed: ', err);
-                });
-        };
-
-        if (
-            process.env.NODE_ENV === 'production' &&
-            'serviceWorker' in navigator
-        ) {
-            if (document.readyState === 'complete') {
-                registerServiceWorker();
-            } else {
-                window.addEventListener('load', registerServiceWorker, {
-                    once: true,
-                });
-            }
-        }
-
         console.info('🌈 App started. 🌠');
-
-        return () => {
-            window.removeEventListener('load', registerServiceWorker);
-        };
     }, []);
 
     return (

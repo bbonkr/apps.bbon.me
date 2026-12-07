@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { FaRegCopy } from 'react-icons/fa';
 import { Card, Container, Content, Row } from '../Layouts';
+import { appInfo } from './appInfo';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import * as joi from 'joi';
 
@@ -24,7 +25,7 @@ const validationScheme = joi.object<FormValues>({
 });
 
 const UriApp = () => {
-    const title = 'Uri Tools';
+    const { title } = appInfo;
 
     const [formState, setFormState] = React.useState<FormState>({
         values: { text: '' },
@@ -46,7 +47,7 @@ const UriApp = () => {
         }));
     };
 
-    const handleCopied = (text: string, result: boolean) => {
+    const handleCopied = () => {
         setIsCopied(true);
         setTimeout(() => {
             setIsCopied(false);

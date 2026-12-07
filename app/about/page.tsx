@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { About } from '../../src/components/About/About';
+import { About, aboutTitle } from '../../src/components/About/About';
 
-export const metadata: Metadata = { title: 'About' };
+export const metadata: Metadata = { title: aboutTitle };
 
 export default function Page() {
     return <About />;

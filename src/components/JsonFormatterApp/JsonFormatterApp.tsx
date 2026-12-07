@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Container, Content, Row } from '../Layouts';
+import { appInfo } from './appInfo';
 import { FormState, FormValue, FormValueKeys } from './FormState';
 import { FaCloudDownloadAlt } from 'react-icons/fa';
 import { MainForm } from './MainForm';
@@ -17,7 +18,7 @@ const schema = Joi.object<FormValue>({
 });
 
 export const JsonFormatterApp = () => {
-    const title = 'Json Formatter';
+    const { title } = appInfo;
     const { notify } = useNotification();
     const [formState, setFormState] = useState<FormState>(() => {
         const initialValue: FormState = {};

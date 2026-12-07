@@ -5,7 +5,7 @@ import { GenericLink } from '../GenericLink';
 import { config } from '../../config';
 
 export const Sidebar = () => {
-    const { title, version, description } = config;
+    const { title, description } = config;
 
     return (
         <div className="sidebar">

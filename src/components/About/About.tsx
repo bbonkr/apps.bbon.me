@@ -1,18 +1,17 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
-import { Card, Content } from '../Layouts';
+import { Card } from '../Layouts/Card';
+import { Content } from '../Layouts/Content';
 import { appModules } from '../../appModules';
 
 import './style.css';
 
-export const About = () => {
-    const title = 'About';
+export const aboutTitle = 'About';
 
+export const About = () => {
     return (
         <React.Fragment>
-            <Content title={title}>
+            <Content title={aboutTitle}>
                 <p>Prodvides some apps</p>
                 <div className="container-fluid">
                     <h3>PWA apps</h3>

@@ -1,15 +1,16 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { FaRegCopy } from 'react-icons/fa';
 import { useStringReplaceModule } from '../../hooks';
 import { Card, Container, Content, Row } from '../Layouts';
+import { appInfo } from './appInfo';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 
 import './style.css';
 
 export const TextNormalizerApp = () => {
-    const title = 'Text Normalizer';
+    const { title } = appInfo;
     const [text, setText] = useState('');
     const [isCopied, setIsCopied] = useState(false);
     const replacedParagraph = useRef<HTMLPreElement>(null);
@@ -20,20 +21,18 @@ export const TextNormalizerApp = () => {
     const handleChangeText = (
         event: React.ChangeEvent<HTMLTextAreaElement>,
     ) => {
-        setText((_) => event.target.value);
+        const { value } = event.target;
+        setText((_) => value);
+        verify(value);
+        replace(value);
     };
 
-    const handleCopied = (text: string, result: boolean) => {
+    const handleCopied = () => {
         setIsCopied(true);
         setTimeout(() => {
             setIsCopied(false);
         }, 1500);
     };
-
-    useEffect(() => {
-        verify(text);
-        replace(text);
-    }, [text]);
 
     return (
         <Content title={title}>

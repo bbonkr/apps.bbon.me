@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, PropsWithChildren } from 'react';
+import React, { useEffect, useRef, PropsWithChildren } from 'react';
 import { Position } from '../../models';
 
 interface ContentWrapperProps {
@@ -12,38 +12,22 @@ export const ContentWrapper = ({
     onScroll,
 }: PropsWithChildren<ContentWrapperProps>) => {
     const contentWrapperRef = useRef<HTMLDivElement>(null);
-    const [showScrollToTop, setShowScrollToTop] = useState(false);
 
     useEffect(() => {
-        const handleScroll = () => {
-            if (contentWrapperRef.current) {
-                if (onScroll) {
-                    onScroll(
-                        contentWrapperRef.current.scrollLeft,
-                        contentWrapperRef.current.scrollTop,
-                    );
-                }
-
-                if (contentWrapperRef.current.scrollTop > 30) {
-                    setShowScrollToTop((prevState) => true);
-                } else {
-                    setShowScrollToTop((prevState) => false);
-                }
-            }
-        };
-
-        if (contentWrapperRef.current) {
-            contentWrapperRef.current.addEventListener('scroll', handleScroll);
+        const element = contentWrapperRef.current;
+        if (!element) {
+            return;
         }
-        return () => {
-            if (contentWrapperRef.current) {
-                contentWrapperRef.current.removeEventListener(
-                    'scroll',
-                    handleScroll,
-                );
-            }
+
+        const handleScroll = () => {
+            onScroll?.(element.scrollLeft, element.scrollTop);
         };
-    }, []);
+
+        element.addEventListener('scroll', handleScroll);
+        return () => {
+            element.removeEventListener('scroll', handleScroll);
+        };
+    }, [onScroll]);
 
     useEffect(() => {
         if (scrollPosition.top + scrollPosition.left === 0) {
