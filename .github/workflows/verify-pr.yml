@@ -3,19 +3,22 @@ name: Verify PR
 on:
   pull_request:
    
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Verify build 
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
 
       - name: Setup node 
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
           cache: pnpm
@@ -24,6 +27,14 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
      
+      - name: Cache Next.js build
+        uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('app/**', 'src/**', 'public/**', 'next.config.mjs') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('pnpm-lock.yaml') }}-
+
       - name: Lint 
         run: |
           pnpm run lint

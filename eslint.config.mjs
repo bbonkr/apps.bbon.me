@@ -18,8 +18,20 @@ export default defineConfig([
                 },
             ],
             '@typescript-eslint/no-empty-object-type': 'off',
-            // New React Compiler rule; the existing effects are out of scope for
-            // this migration.
+            // The site is a static export without an image optimizer, so
+            // next/image would only add `images.unoptimized`.
+            '@next/next/no-img-element': 'off',
+        },
+    },
+    {
+        // React Compiler rule. These form components validate in an effect
+        // and are not migrated yet. Do not add files here without a reason.
+        files: [
+            'src/components/JsonFormatterApp/JsonFormatterApp.tsx',
+            'src/components/QrCodeGenerator/QrCodeGenerator.tsx',
+            'src/components/UriApp/UriApp.tsx',
+        ],
+        rules: {
             'react-hooks/set-state-in-effect': 'off',
         },
     },

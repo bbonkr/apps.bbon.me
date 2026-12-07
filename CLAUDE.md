@@ -13,9 +13,9 @@ Next.js App Router 와 정적 export(`output: 'export'`)로 만들고 Netlify �
 | `pnpm install --frozen-lockfile` | 의존성 설치. Node 버전은 `.nvmrc`(24)를 따릅니다. |
 | `pnpm dev` | 개발 서버. 서비스 워커는 동작하지 않습니다. |
 | `pnpm build` | `next build` 후 `scripts/build-service-worker.mjs` 를 실행합니다. 결과는 `out/` 에 생깁니다. |
-| `pnpm lint` | `eslint . --quiet`. 경고는 숨겨지므로 경고까지 보려면 `pnpm exec eslint .` 를 씁니다. |
+| `pnpm lint` | `eslint .`. 경고도 출력되며 현재 0건입니다. |
 | `pnpm exec tsc --noEmit` | 타입 검사 |
-| `pnpm start` | `pnpm dlx serve out`. `serve` 는 의존성으로 선언되어 있지 않습니다. |
+| `pnpm start` | `serve out`. `serve` 는 devDependency 입니다. |
 
 자동화 테스트는 없습니다.
 변경 후에는 `pnpm build`, `pnpm lint`, `pnpm exec tsc --noEmit` 를 통과시키고, 화면 변경은 브라우저로 확인합니다.
@@ -25,6 +25,8 @@ Next.js App Router 와 정적 export(`output: 'export'`)로 만들고 Netlify �
 - `app/` 는 라우트입니다. 도구 하나가 `page.tsx` 하나이고 `/` 는 `/text-normalizer` 와 같은 페이지를 보여줍니다.
 - `src/components/<이름>App/` 이 도구 구현이고 폴더마다 `appInfo.tsx` 가 있습니다.
 - `src/appModules.ts` 가 사이드바 목록입니다. 도구를 추가할 때는 컴포넌트와 `appInfo.tsx` 를 만들고, `appModules.ts` 에 등록하고, `app/<경로>/page.tsx` 를 추가합니다.
+- 도구의 제목은 `appInfo.title` 하나가 원본입니다. 사이드바, 페이지 `metadata.title`, 화면 제목이 모두 이 값을 씁니다. About 은 `appInfo` 가 없어 `About.tsx` 의 `aboutTitle` 을 씁니다.
+- `'use client'` 는 훅이나 브라우저 API 를 직접 쓰면서 `app/**` 같은 서버 컴포넌트에서 직접 import 되는 경계 파일에만 붙입니다. `src/components/Layouts/*` 는 클라이언트 경계인 `AppShell` 안에서만 쓰이므로 붙이지 않습니다. 서버 컴포넌트(`About` 등)에서는 훅을 쓰는 파일이 섞인 `Layouts` 배럴(`index.ts`)이 아니라 `Layouts/Card` 처럼 파일을 직접 import 합니다.
 - `next.config.mjs` 가 `package.json` 의 값을 환경 변수(`VERSION`, `TITLE`, `DESCRIPTION`)로 주입합니다. `GAID`(Google Analytics)는 Netlify 환경 변수 이름이므로 바꾸지 않습니다.
 
 ## 버전과 릴리스

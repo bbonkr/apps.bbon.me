@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Container, Content, Row } from '../Layouts';
+import { appInfo } from './appInfo';
 import Joi from 'joi';
 import QrCode, { QRCodeToDataURLOptions } from 'qrcode';
 
@@ -37,7 +38,7 @@ const schema = Joi.object<FormValues>({
 });
 
 export const QrCodeGenerator = () => {
-    const title = 'Qr code generator';
+    const { title } = appInfo;
     const light = '#ffffff';
     const dark = '#000000';
 
