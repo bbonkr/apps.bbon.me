@@ -39,19 +39,19 @@
     "dependencies": {
         "@bbon/filedownload": "^1.2.3",
         "halfmoon": "^1.1.1",
-        "joi": "^17.13.9",
+        "joi": "^18.3.2",
         "next": "^16.4.6",
         "prismjs": "^1.30.0",
         "qrcode": "^1.5.0",
         "react": "^19.3.1",
         "react-copy-to-clipboard": "^5.1.1",
         "react-dom": "^19.3.1",
-        "react-icons": "^4.3.1",
+        "react-icons": "^5.7.0",
         "uuid": "^14.0.3"
     },
     "devDependencies": {
         "@types/halfmoon": "^1.0.2",
-        "@types/node": "^22.20.7",
+        "@types/node": "^26.6.11",
         "@types/prismjs": "^1.26.0",
         "@types/qrcode": "^1.4.2",
         "@types/react": "^19.3.3",
@@ -63,7 +63,7 @@
         "eslint-plugin-prettier": "^5.5.7",
         "prettier": "^3.10.1",
         "serve": "^14.2.8",
-        "typescript": "^5.9.3",
+        "typescript": "^6.0.3",
         "workbox-build": "^7.4.1"
     }
 }
