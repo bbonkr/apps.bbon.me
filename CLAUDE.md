@@ -10,12 +10,17 @@ Next.js App Router 와 정적 export(`output: 'export'`)로 만들고 Netlify �
 
 | 명령어 | 설명 |
 | :--- | :--- |
-| `pnpm install --frozen-lockfile` | 의존성 설치. Node 버전은 `.nvmrc`(24)를 따릅니다. |
+| `pnpm install --frozen-lockfile` | 의존성 설치. Node 버전은 `.nvmrc`(26)를 따릅니다. |
 | `pnpm dev` | 개발 서버. 서비스 워커는 동작하지 않습니다. |
 | `pnpm build` | `next build` 후 `scripts/build-service-worker.mjs` 를 실행합니다. 결과는 `out/` 에 생깁니다. |
 | `pnpm lint` | `eslint .`. 경고도 출력되며 현재 0건입니다. |
 | `pnpm exec tsc --noEmit` | 타입 검사 |
 | `pnpm start` | `serve out`. `serve` 는 devDependency 입니다. |
+
+`typescript` 는 `@typescript/typescript6`(TS 6) 별칭이고 `@typescript/native` 가 TS 7 입니다.
+typescript-eslint 와 eslint-config-next 가 TS 6.1 미만만 지원하므로 `pnpm lint` 와 `next build` 는 TS 6 을, `pnpm exec tsc` 는 TS 7 을 씁니다(`pnpm exec tsc6` 은 TS 6).
+두 도구가 TS 7 을 지원하면 별칭을 일반 `typescript` 로 되돌리고 `.github/dependabot.yml` 의 `typescript` ignore 를 지웁니다(추적: typescript-eslint#10940).
+패키지를 올릴 때는 `pnpm peers check` 로 peer 범위를 대조합니다. `@typescript/native` unmet optional peer 경고는 알려진 경고입니다.
 
 자동화 테스트는 없습니다.
 변경 후에는 `pnpm build`, `pnpm lint`, `pnpm exec tsc --noEmit` 를 통과시키고, 화면 변경은 브라우저로 확인합니다.

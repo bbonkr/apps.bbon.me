@@ -8,6 +8,19 @@ updates:
     labels:
       - "npm"
       - "dependencies"  
+    ignore:
+      # "typescript" is an alias of @typescript/typescript6. typescript-eslint
+      # and eslint-config-next support typescript <6.1.0 only.
+      - dependency-name: "typescript"
+        versions: [">=6.1"]
+      # eslint 10 is not supported by eslint-plugin-import, eslint-plugin-react
+      # and eslint-plugin-jsx-a11y yet (peer ranges). Remove when they support it.
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      # halfmoon 2 drops the JS API and the page-wrapper layout this app uses.
+      # Remove when the UI is migrated.
+      - dependency-name: "halfmoon"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types:
