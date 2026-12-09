@@ -8,6 +8,11 @@ const pkg = JSON.parse(
 const nextConfig = {
     output: 'export',
     reactStrictMode: true,
+    // Stop `next dev` from generating AGENTS.md (agent guidance lives in CLAUDE.md).
+    agentRules: false,
+    experimental: {
+        agentUpgrade: false,
+    },
     // Keep the existing environment variable names (GAID is set in Netlify).
     env: {
         GAID: process.env.GAID ?? '',
