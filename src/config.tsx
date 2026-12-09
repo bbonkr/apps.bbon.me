@@ -1,7 +1,7 @@
 import React from 'react';
 import { Config } from './models';
 import { siteInfo } from './siteInfo';
-import { FaBlog, FaGithub, FaFacebook, FaTwitter } from 'react-icons/fa';
+import { FaBlog, FaGithub } from 'react-icons/fa';
 
 export const config: Config = {
     title: siteInfo.title,
@@ -27,18 +27,6 @@ export const config: Config = {
             href: 'https://github.com/bbonkr',
             target: 'external',
             icon: <FaGithub />,
-        },
-        {
-            title: 'Facebook',
-            href: 'https://facebook.com/bbonkr',
-            target: 'external',
-            icon: <FaFacebook />,
-        },
-        {
-            title: 'Twitter',
-            href: 'https://twitter.com/bbonkr',
-            target: 'external',
-            icon: <FaTwitter />,
         },
     ],
 };
