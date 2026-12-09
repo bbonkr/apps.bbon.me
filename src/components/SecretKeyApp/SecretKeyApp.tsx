@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { FaRegCopy } from 'react-icons/fa';
-import { Content } from '../Layouts';
+import { Container, Content, Row } from '../Layouts';
 import { appInfo } from './appInfo';
 import {
     DEFAULT_LENGTH,
@@ -165,9 +165,9 @@ export const SecretKeyApp = () => {
 
     return (
         <Content title={title}>
-            <div className="container-fluid">
-                <div className="row row-eq-spacing-sm justify-content-center">
-                    <div className="col-lg-8">
+            <Container>
+                <Row equalsInBetweenSpacing="sm">
+                    <div className="col-sm-12">
                         <Content title="1. Generate">
                             <div className="form-group">
                                 <label htmlFor="secret-key-label">Label</label>
@@ -316,8 +316,8 @@ export const SecretKeyApp = () => {
                             )}
                         </Content>
                     </div>
-                </div>
-            </div>
+                </Row>
+            </Container>
         </Content>
     );
 };
